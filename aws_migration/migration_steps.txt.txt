@@ -1,0 +1,10 @@
+1. Created Oracle ecommerce schema with 30k+ records
+2. Created AWS EC2 instance for migration
+3. Created AWS RDS PostgreSQL instance
+4. Configured VPC and security groups
+5. Exported Oracle data to CSV
+6. Transferred files to EC2 using WinSCP
+7. Connected EC2 to RDS PostgreSQL
+8. Loaded data using psql COPY command
+9. Resolved date format issues during migration
+10. Validated record counts after migration

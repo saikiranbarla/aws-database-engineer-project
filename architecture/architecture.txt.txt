@@ -1,0 +1,11 @@
+Project Architecture:
+
+Oracle Database (Local Laptop)
+        ↓
+Exported CSV files
+        ↓
+Uploaded to AWS EC2 (WinSCP)
+        ↓
+Loaded into AWS RDS PostgreSQL
+        ↓
+Future: Data warehouse into Redshift

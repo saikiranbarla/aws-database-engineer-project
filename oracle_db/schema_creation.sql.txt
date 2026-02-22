@@ -1,0 +1,47 @@
+create table customers(
+customer_id number primary key,
+first_name varchar2(50),
+last_name varchar2(50),
+email varchar2(100),
+phone varchar2(20),
+city varchar2(50),
+state varchar2(50),
+country varchar2(50),
+zipcode varchar2(10),
+created_date date,
+status varchar2(20),
+credit_limit number
+);
+
+
+create table products(
+product_id number primary key,
+product_name varchar2(100),
+category varchar2(50),
+brand varchar2(50),
+price number(10,2),
+stock_qty number,
+rating number(2,1),
+created_date date,
+supplier_name varchar2(100),
+status varchar2(20),
+discount number(5,2),
+cost_price number(10,2)
+);
+
+
+create table orders(
+order_id number primary key,
+customer_id number,
+product_id number,
+order_date date,
+order_status varchar2(30),
+payment_method varchar2(30),
+shipping_address varchar2(200),
+city varchar2(50),
+state varchar2(50),
+country varchar2(50),
+zipcode varchar2(10),
+total_amount number(10,2),
+delivery_date date
+);

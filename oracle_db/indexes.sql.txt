@@ -1,0 +1,4 @@
+create index idx_orders_customer on orders(customer_id);
+create index idx_orders_product on orders(product_id);
+create index idx_customers_email on customers(email);
+create index idx_products_category on products(category);

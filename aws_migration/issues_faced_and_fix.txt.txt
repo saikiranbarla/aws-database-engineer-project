@@ -1,0 +1,8 @@
+Issue: Unable to connect EC2 to RDS
+Fix: Updated security group inbound rules
+
+Issue: PostgreSQL date format error
+Fix: Used SET datestyle = ISO, DMY before COPY
+
+Issue: SSH connection failed initially
+Fix: Updated security group to allow port 22

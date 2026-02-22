@@ -1,0 +1,109 @@
+insert into customers
+select 
+level,
+'FIRST_'||level,
+'LAST_'||level,
+'user'||level||'@mail.com',
+'90000'||level,
+'Hyderabad',
+'TS',
+'India',
+'5000'||mod(level,100),
+sysdate-dbms_random.value(1,1000),
+'ACTIVE',
+round(dbms_random.value(1000,50000))
+from dual
+connect by level <= 10000;
+
+update customers
+set first_name = 
+case mod(customer_id,10)
+when 0 then 'Rahul'
+when 1 then 'Sai'
+when 2 then 'John'
+when 3 then 'Ananya'
+when 4 then 'Kiran'
+when 5 then 'David'
+when 6 then 'Priya'
+when 7 then 'Arjun'
+when 8 then 'Neha'
+else 'Rohit'
+end,
+last_name =
+case mod(customer_id,10)
+when 0 then 'Sharma'
+when 1 then 'Kumar'
+when 2 then 'Smith'
+when 3 then 'Reddy'
+when 4 then 'Verma'
+when 5 then 'Brown'
+when 6 then 'Mehta'
+when 7 then 'Patel'
+when 8 then 'Singh'
+else 'Gupta'
+end;
+
+
+insert into products
+select
+level,
+case mod(level,5)
+    when 0 then 'Laptop Model '||level
+    when 1 then 'Mobile Model '||level
+    when 2 then 'Headphone Model '||level
+    when 3 then 'Smart Watch Model '||level
+    else 'Tablet Model '||level
+end,
+case mod(level,5)
+    when 0 then 'Electronics'
+    when 1 then 'Mobiles'
+    when 2 then 'Accessories'
+    when 3 then 'Wearables'
+    else 'Tablets'
+end,
+'Brand_'||mod(level,20),
+round(dbms_random.value(1000,80000),2),
+round(dbms_random.value(10,500)),
+round(dbms_random.value(1,5),1),
+sysdate-dbms_random.value(1,500),
+'Supplier_'||mod(level,50),
+'AVAILABLE',
+round(dbms_random.value(5,30),2),
+round(dbms_random.value(500,40000),2)
+from dual
+connect by level <= 2000;
+
+
+
+insert into orders
+select
+level,
+mod(level,10000)+1,       -- customer id link
+mod(level,2000)+1,        -- product id link
+sysdate-dbms_random.value(1,365),
+case mod(level,4)
+ when 0 then 'DELIVERED'
+ when 1 then 'SHIPPED'
+ when 2 then 'PENDING'
+ else 'CANCELLED'
+end,
+case mod(level,3)
+ when 0 then 'CARD'
+ when 1 then 'UPI'
+ else 'NETBANKING'
+end,
+'Address_'||level,
+case mod(level,5)
+ when 0 then 'Hyderabad'
+ when 1 then 'Bangalore'
+ when 2 then 'Chennai'
+ when 3 then 'Mumbai'
+ else 'Delhi'
+end,
+'STATE_'||mod(level,10),
+'India',
+'5000'||mod(level,100),
+round(dbms_random.value(500,80000),2),
+sysdate+dbms_random.value(1,10)
+from dual
+connect by level <= 20000;
